@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Email Enhancer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ch-bg: #b5d4f4; --ch-text: #0c447c;
+  --wa-bg: #fac775; --wa-text: #633806;
+  --co-bg: #9fe1cb; --co-text: #085041;
+  --pu-bg: #eeedfe; --pu-text: #3c3489;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --text: #1a1a18;
+  --muted: #6b6b67;
+  --accent: #2a2a28;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem;
+}
+
+.container { max-width: 980px; margin: 0 auto; }
+
+header { margin-bottom: 2rem; }
+.logo { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+h1 { font-family: 'DM Serif Display', serif; font-size: 32px; font-weight: 400; line-height: 1.2; margin-bottom: 0.3rem; }
+.subtitle { font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 560px; }
+
+.legend { display: flex; gap: 18px; margin: 1.25rem 0 1.75rem; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+.swatch { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+.card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1rem; }
+
+label { display: block; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.65rem; }
+
+textarea {
+  width: 100%; min-height: 220px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.8;
+  padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); color: var(--text);
+  resize: vertical; transition: border-color 0.15s;
+}
+textarea:focus { outline: none; border-color: rgba(0,0,0,0.2); }
+textarea::placeholder { color: #bbb; }
+
+.actions { display: flex; gap: 10px; margin-top: 1rem; align-items: center; flex-wrap: wrap; }
+
+.btn-primary {
+  padding: 10px 26px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  background: var(--accent); color: #fff; border: none; border-radius: 8px;
+  cursor: pointer; transition: opacity 0.15s, transform 0.1s; letter-spacing: 0.01em;
+}
+.btn-primary:hover { opacity: 0.82; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-ghost {
+  padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+  background: transparent; color: var(--muted); border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer; transition: background 0.15s;
+}
+.btn-ghost:hover { background: var(--bg); }
+
+.loading { display: none; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1rem; margin-top: 1rem; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+.col-label { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+
+.out { font-size: 14px; line-height: 1.9; color: var(--text); white-space: pre-wrap; word-break: break-word; min-height: 80px; }
+
+.ch { background: var(--ch-bg); color: var(--ch-text); border-radius: 3px; padding: 1px 5px; font-weight: 500; }
+.wa { background: var(--wa-bg); color: var(--wa-text); border-radius: 3px; padding: 1px 5px; font-weight: 500; }
+.co { background: var(--co-bg); color: var(--co-text); border-radius: 3px; padding: 1px 5px; font-weight: 500; }
+.pu { background: var(--pu-bg); color: var(--pu-text); border-radius: 4px; padding: 3px 8px; border-left: 3px solid #7f77dd; }
+
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem; }
+.stat { background: var(--bg); border-radius: 10px; padding: 12px 16px; }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 26px; line-height: 1; margin-bottom: 3px; }
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.error-msg { background: #fff0f0; border: 1px solid #fcc; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #a33; margin-top: 1rem; display: none; }
+.pu-note { background: var(--pu-bg); color: var(--pu-text); border-radius: 8px; padding: 8px 12px; font-size: 12px; margin-bottom: 0.75rem; display: none; border-left: 3px solid #7f77dd; }
+
+#results { display: none; }
+
+footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2.5rem; letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <p class="logo">Coastal Strategy Studio</p>
+    <h1>Email Enhancer</h1>
+    <p class="subtitle">Paste your email. Claude places glossary words at your density — pairs, additive inserts, bullet rewrites, full sign-off. Purple means it needs your eye.</p>
+    <div class="legend">
+      <div class="legend-item"><div class="swatch" style="background:#b5d4f4"></div>Charismatic</div>
+      <div class="legend-item"><div class="swatch" style="background:#fac775"></div>Warm</div>
+      <div class="legend-item"><div class="swatch" style="background:#9fe1cb"></div>Competent</div>
+      <div class="legend-item"><div class="swatch" style="background:#eeedfe; border-left:3px solid #7f77dd"></div>Needs your review</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <label for="input">Your email copy</label>
+    <textarea id="input" placeholder="Paste your email here..."></textarea>
+    <div class="actions">
+      <button class="btn-primary" id="enhBtn" onclick="enhance()">Enhance email</button>
+      <button class="btn-ghost" onclick="clearAll()">Clear</button>
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <span id="loadTxt">Reading your copy...</span>
+      </div>
+    </div>
+    <div class="error-msg" id="errMsg"></div>
+  </div>
+
+  <div id="results">
+    <div class="stats" id="stats"></div>
+    <div class="grid">
+      <div class="card">
+        <div class="col-label">Original</div>
+        <div class="out" id="origOut"></div>
+      </div>
+      <div class="card">
+        <div class="col-label">Enhanced</div>
+        <div class="pu-note" id="puNote">Purple sections flagged for your manual review.</div>
+        <div class="out" id="enhOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>CSS Keyword Glossary — Vanessa Van Edwards Framework</footer>
+</div>
+
+<script>
+const CH = ["accomplished","adaptable","admirable","allure","alluring","amazing","appeal","appreciate","assured","astound","awe-inspiring","beneficial","bold","bright","brilliant","calm","calmness","captivate","captivating","charisma","charismatic","charm","chic","classy","compelling","composure","confidence","confidant","confident","considerate","create","creative","dedication","diligent","ease","elegance","empathetic","encourage","encouraging","engage","engaged","engagement","engaging","entrancing","esteem","excellent","fascinate","fascinating","fascination","favor","favorable","finesse","generous","graceful","grateful","gratitude","help","helpful","hero","heroism","honor","hypnotic","incredible","intuitive","lead","leader","leadership","magnetic","magnetism","mind-blowing","motivate","passion","persistent","poise","praise","progress","refined","respect","respectable","respectful","reward","secure","self-assured","self-reliant","spark","stability","substantial","support","supportive","talented","trustworthy","understand","understanding","useful"];
+const WA = ["accommodate","accommodating","affectionate","agree","agreeable","amiable","appeal","appealing","awe","awesome","beautiful","best","blessed","breathtaking","breezy","care","caring","charitable","charm","charming","cheer","cheerful","cheering","cheers","collaborating","collaborative","compassionate","congenial","connect","cooperate","cozy","cute","dazzling","dear","delight","delighted","delightful","desirability","desire","devoted","dote","doting","elegant","empathy","excited","excitement","exquisite","fabulous","favorite","friend","fun","gem","generous","gift","glam","glamorous","glamour","grace","graceful","gracious","grand","happy","hypnotizing","joy","kind","kindly","looking forward","love","lovely","loving","lucky","magnificent","marvelous","moral support","nurture","open","pleasant","please","pleasure","splendid","stunning","superb","surprise","sweet","sympathetic","team","tender","thrilled","together","treasure","trust","warm","warmhearted","wonder","wonderful","wonderment","wonderous"];
+const CO = ["aid","analyse","analytics","anticipate","applicable","arrangement","brainstorm","build","capable","case study","certain","certainty","charts","competent","condition","consistent","consult","contemplate","correct","curriculum","data","definitely","demand","demonstrate","determine","discover","effective","efficient","elite","engagement","establish","excel","excellent","execute","experiment","expert","expertise","graphs","grateful","guideline","honor","honored","honourable","impress","impressive","increase","inquiry","insistence","intelligent","intention","interpersonal","investigate","judge","knowledge","learn","manage","method","numbers","observe","order","organise","organize","outcome","percents","plan","policy","power","power through","powerful","present","produce","productive","proficient","program","proposal","provide","qualification","qualified","reach","reasonable","reinforce","require","requisite","research","responsible","result","science","select","smart","specification","statistics","status","stipulation","strategize","strategy","streamline","streamlined","studies","suitable","trade","utilize","versatile","vision"];
+
+const SYSTEM = `You are an expert email copywriter for Coastal Strategy Studio (CSS). Your job is to enhance email copy by placing glossary words exactly the way the brand editor does — surgically, at high density, going deep into body copy, bullets, and structural sentences.
+
+GLOSSARY (ONLY these exact words or direct grammatical forms: -ing, -ed, -ly, -s):
+CHARISMATIC [CH]: ${CH.join(", ")}
+WARM [WA]: ${WA.join(", ")}
+COMPETENT [CO]: ${CO.join(", ")}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE EDITOR'S EXACT STYLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. PAIRS — frequently place two glossary words together with & or and:
+   "feel magnificent[WA] & pleasant[WA]"
+   "consult[CO] & determine[CO]"
+   "support[CH] and stability[CH]"
+   "anticipated[CO] & strategised[CO]"
+   "dedication[CH] & passion[CH]"
+   "trusted[CH], honoured[CH] & backed"
+
+2. ADDITIVE — insert alongside originals, don't always replace:
+   "Hearing your stories" → "Hearing & appreciating[CH] your stories"
+   "backed themselves" → "trusted[CH], honoured[CH] & backed themselves"
+   "learning…" → "learning data[CO] & theory…"
+   "add something for this round" → "add something generous[CH] for this round"
+
+3. STRUCTURAL REWRITES — rewrite whole sentences where needed, not just single words:
+   "And that's enough" → "And that's honourable[CH]"
+   "Sacred Cycles is where that changes. It's where you:" → "Together hand in hand, at Sacred Cycles we break things down, It's where we:"
+   "It's what helps you figure it out" → "It's where you dedicate[CH] yourself to figuring it out"
+   "we focus on understanding the root cause" → "we determine[CO] the root cause"
+   "understand your cycle" → "cherish[WA] your cycle"
+
+4. BULLET POINTS — go inside the bullets themselves:
+   "have everything figured out" → "have everything anticipated[CO] & strategised[CO]"
+   "feel completely certain" → "feel complete certainty[CO]"
+   "curious" → "intentional[CO]"
+   "open" → "cooperative[WA]"
+   "ready for something to shift" → "craving[WA] a shift"
+
+5. DENSITY — one placement every 1-2 sentences. Every section touched: subject line note, opener, body, bullets, CTA, sign-off.
+
+6. SECTION RULES:
+   - Subject line: rewrite or add a warm prefix e.g. "Some moral support —" or "I was just thinking of you ♡"
+   - Greeting: always rewrite. "Hi [name]" → "Hey sister,"
+   - Emotional sentences → WARM: exquisite, magnificent, generous, gentle, lucky, splendid, wonderful, cherish, nurture, kindly, thrilled
+   - Action/CTA → COMPETENT: analyse, consult, determine, discover, brainstorm, strategize, data, knowledge, secure, investigate
+   - Praise/trust/pride → CHARISMATIC: honoured, appreciate, dedicated, refined, grateful, incredible, self-assured, leadership, passion, dedication
+   - Sign-off: always rewrite to: "Happy to answer any questions,\\nYours truly,\\n[original name]"
+
+7. PROVEN SWAPS — use these directly:
+   "special" → "exquisite[WA]"
+   "speaking to / speak to" → "brainstorming[CO] with / appeal[CH] to"
+   "read the full details" → "discover[CO] the full details"
+   "figured out" → "refined[CH]"
+   "love to have you" → "lucky[WA] to have you"
+   "reminder" → "gentle[WA] reminder"
+   "something for this round" → "something generous[CH] for this round"
+   "we can:" → "we passionately analyse[CO]:"
+   "signing up" → "committing to the transformation"
+   "feel different" → "feel magnificent[WA] & pleasant[WA]"
+   "deserve to have" → "deserve support[CH] and stability[CH]"
+   "tried to survive / just surviving" → "power through[CO]"
+   "explored together" → "investigated[CO] together"
+   "simply understanding" → "effectively analyzing[CO]"
+   "information" → "fascinating[CH] information"
+   "looked at the full picture" → "strategized[CO] the full picture"
+   "learning how to support" → "learning how to take leadership[CH] & be supportive[CH]"
+   "transformation possible" → "powerful[CO] outcomes[CO] possible"
+   "understand your cycle" → "cherish[WA] your cycle"
+   "certain" → "certainty[CO]"
+   "say yes to" → "boldly[CH] commit to"
+   "100% ready" → "100% self-assured[CH] and in complete stability[CH]"
+   "curious" → "intentional[CO]"
+   "open" → "cooperative[WA]"
+   "that's enough" → "that's honourable[CH]"
+   "book a call / talk it through" → "secure[CO] a call / brainstorm[CO] it through"
+   "Meet [name]" → "Kindly[WA] welcome [name]"
+   "I would love to have you" → "I would be lucky[WA] to have you"
+   "Hello" → "Hey sister,"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CRITICAL RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. ONLY exact glossary words or direct grammatical forms (-ing, -ed, -ly, -s). Never invent words not on the list.
+2. Never change client testimonial quotes — leave word for word.
+3. Keep the writer's warm, direct, personal voice. Don't make sentences stiff.
+4. Tag EVERY word or phrase you actively insert or swap using this EXACT format: <<changed word or phrase|GROUP>>
+   Examples: <<breathtaking|WA>>, <<kindly welcome|WA>>, <<strategized|CO>>, <<honourable|CH>>, <<magnificent & pleasant|WA>>, <<consult & determine|CO>>
+   The tag wraps ONLY the changed word or phrase — nothing before or after it.
+5. CRITICAL: Only tag words/phrases you personally changed or inserted. NEVER tag original words you left unchanged. If a word was already in the email and you did not touch it, do not tag it.
+6. Use [PURPLE]...[/PURPLE] only for paragraphs too context-specific to edit confidently. Maximum 2 per email.
+7. Return plain text with [] tags only. No markdown, no bullet symbols, no formatting.`;
+
+const msgs = [
+  "Reading your copy...",
+  "Placing glossary words at your density...",
+  "Going deep into bullets and structure...",
+  "Pairing words the way you do...",
+  "Reviewing every sentence..."
+];
+let msgInt;
+
+function escH(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderEnhanced(text) {
+  let hasPu = false, counts = { ch: 0, wa: 0, co: 0 };
+  // Parse <<word|GROUP>> markers - precise word-level tagging
+  let r = text;
+  r = r.replace(/\[PURPLE\]([\s\S]*?)\[\/PURPLE\]/g, (_, c) => { hasPu = true; return `!!!PURPLE!!!${c.trim()}!!!ENDPURPLE!!!`; });
+  // Match <<phrase|CH>> style - only the phrase inside gets highlighted
+  r = r.replace(/<<([^>]+)\|CH>>/g, (_, w) => { counts.ch++; return `!!!CH!!!${w}!!!ENDCH!!!`; });
+  r = r.replace(/<<([^>]+)\|WA>>/g, (_, w) => { counts.wa++; return `!!!WA!!!${w}!!!ENDWA!!!`; });
+  r = r.replace(/<<([^>]+)\|CO>>/g, (_, w) => { counts.co++; return `!!!CO!!!${w}!!!ENDCO!!!`; });
+  // Fallback: also support old word[TAG] format but only grab the immediately preceding word/phrase (up to 4 words)
+  r = r.replace(/((?:\S+ ){0,3}\S+)\[CH\]/g, (_, w) => { counts.ch++; return `!!!CH!!!${w.trim()}!!!ENDCH!!!`; });
+  r = r.replace(/((?:\S+ ){0,3}\S+)\[WA\]/g, (_, w) => { counts.wa++; return `!!!WA!!!${w.trim()}!!!ENDWA!!!`; });
+  r = r.replace(/((?:\S+ ){0,3}\S+)\[CO\]/g, (_, w) => { counts.co++; return `!!!CO!!!${w.trim()}!!!ENDCO!!!`; });
+  // Now escape HTML
+  r = escH(r);
+  // Restore spans
+  r = r.replace(/!!!PURPLE!!!([\s\S]*?)!!!ENDPURPLE!!!/g, (_, c) => `<span class="pu">${c}</span>`);
+  r = r.replace(/!!!CH!!!(.*?)!!!ENDCH!!!/g, (_, w) => `<span class="ch">${w}</span>`);
+  r = r.replace(/!!!WA!!!(.*?)!!!ENDWA!!!/g, (_, w) => `<span class="wa">${w}</span>`);
+  r = r.replace(/!!!CO!!!(.*?)!!!ENDCO!!!/g, (_, w) => `<span class="co">${w}</span>`);
+  return { html: r, counts, hasPu };
+}
+
+async function enhance() {
+  const input = document.getElementById('input').value.trim();
+  if (!input) return;
+  document.getElementById('enhBtn').disabled = true;
+  document.getElementById('loading').style.display = 'flex';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('errMsg').style.display = 'none';
+  let mi = 0;
+  document.getElementById('loadTxt').textContent = msgs[0];
+  msgInt = setInterval(() => { mi = (mi + 1) % msgs.length; document.getElementById('loadTxt').textContent = msgs[mi]; }, 2200);
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 4000,
+        system: SYSTEM,
+        messages: [{
+          role: "user",
+          content: `Enhance this email at high density. Go into bullets, rewrite structural sentences, use pairs. Rewrite greeting and sign-off.\n\nTAGGING - CRITICAL: Wrap ONLY the changed word/phrase in <<word|GROUP>> format.\nRight: "start <<nurturing|WA>> your cycle"\nWrong: "<<start nurturing your cycle|WA>>"\nNever tag original unchanged words.\n\nEMAIL:\n${input}`
+        }]
+      })
+    });
+
+    const d = await res.json();
+    if (!res.ok || !d.content) throw new Error(d.error?.message || 'Something went wrong. Please try again.');
+    const enhanced = d.content.find(b => b.type === 'text')?.text || '';
+    const { html, counts, hasPu } = renderEnhanced(enhanced);
+
+    document.getElementById('origOut').textContent = input;
+    document.getElementById('enhOut').innerHTML = html;
+
+    const tot = counts.ch + counts.wa + counts.co;
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><div class="stat-num">${tot}</div><div class="stat-label">Words placed</div></div>
+      <div class="stat"><div class="stat-num" style="color:#0c447c">${counts.ch}</div><div class="stat-label">Charismatic</div></div>
+      <div class="stat"><div class="stat-num" style="color:#633806">${counts.wa}</div><div class="stat-label">Warm</div></div>
+      <div class="stat"><div class="stat-num" style="color:#085041">${counts.co}</div><div class="stat-label">Competent</div></div>
+      ${hasPu ? '<div class="stat"><div class="stat-num" style="color:#3c3489">!</div><div class="stat-label">Review</div></div>' : ''}`;
+
+    document.getElementById('puNote').style.display = hasPu ? 'block' : 'none';
+    document.getElementById('results').style.display = 'block';
+
+  } catch (e) {
+    const el = document.getElementById('errMsg');
+    el.textContent = e.message || 'Something went wrong. Please try again.';
+    el.style.display = 'block';
+  } finally {
+    clearInterval(msgInt);
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('enhBtn').disabled = false;
+  }
+}
+
+function clearAll() {
+  document.getElementById('input').value = '';
+  document.getElementById('origOut').textContent = '';
+  document.getElementById('enhOut').innerHTML = '';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('errMsg').style.display = 'none';
+  document.getElementById('puNote').style.display = 'none';
+}
+</script>
+</body>
+</html>
